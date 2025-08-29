@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class Robo : MonoBehaviour
 {
     [SerializeField] private float speed;
+    [SerializeField] private AudioSource audioSource;
 
     private InputAction moveAction;
     private InputAction resetAction;
@@ -18,7 +19,7 @@ public class Robo : MonoBehaviour
     {
         body = GetComponent<Rigidbody>();
         //moveAction = GetComponent<PlayerInput>().actions.FindAction("Move");
-       // resetAction = GetComponent<PlayerInput>().actions.FindAction("Fire");
+        // resetAction = GetComponent<PlayerInput>().actions.FindAction("Fire");
     }
 
     public void ResetOrientation()
@@ -65,7 +66,7 @@ public class Robo : MonoBehaviour
             moveQueue.Enqueue(moveValues.Dequeue());
         }
     }
-    
+
     private IEnumerator Move(Vector3 direction)
     {
         speed *= direction.normalized.magnitude / direction.magnitude;
@@ -82,4 +83,9 @@ public class Robo : MonoBehaviour
         ResetOrientation();
         moving = false;
     }
+
+    public void PlaySFX()
+    {
+        audioSource.Play(); 
+     }
 }

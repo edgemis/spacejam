@@ -30,17 +30,19 @@ public class Controls : MonoBehaviour
         upButton.onClick.AddListener(() => Enqueue(new Vector3(0, 1, 0), upButton));
         downButton.onClick.AddListener(() => Enqueue(new Vector3(0, -1, 0), downButton));
         goButton.onClick.AddListener(() => StartCoroutine(Trigger()));
-        resetButton.onClick.AddListener(Reset);
+        resetButton.onClick.AddListener(() =>ResetQueue(true));
     }
 
     private void Enqueue(Vector3 vector, Button button)
     {
+        button.GetComponent<AudioSource>().Play();
         moveQueue.Enqueue(vector);
         Instantiate(button.GetComponentsInChildren<Image>()[1], commandArea);
     }
 
-    private void Reset()
+    private void ResetQueue(bool sound = false)
     {
+        if (sound) resetButton.GetComponent<AudioSource>().Play();
         moveQueue.Clear();
         foreach (Transform child in commandArea)
         {
@@ -50,8 +52,9 @@ public class Controls : MonoBehaviour
 
     private IEnumerator Trigger()
     {
+        goButton.GetComponent<AudioSource>().Play();
         var copy = new Queue<Vector3>(moveQueue);
-        Reset();
+        ResetQueue();
         yield return new WaitForSeconds(GameLoop.Instance.Latency);
         player.AddMoves(copy);
         

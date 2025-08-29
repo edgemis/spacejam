@@ -20,7 +20,9 @@ public class Tomato : MonoBehaviour
         {
             Destroy(this.gameObject);
             GameLoop.Instance.AddScore();
-            collision.gameObject.GetComponent<Robo>().ResetOrientation();
+            var robo = collision.gameObject.GetComponent<Robo>();
+            robo.ResetOrientation();
+            robo.PlaySFX();
         }
 
         else
