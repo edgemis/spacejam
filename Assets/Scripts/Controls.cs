@@ -11,7 +11,11 @@ public class Controls : MonoBehaviour
     [SerializeField] private Button frontRightButton;
     [SerializeField] private Button upButton;
     [SerializeField] private Button downButton;
+    [SerializeField] private Button goButton;
     [SerializeField] private Button resetButton;
+
+
+    [SerializeField] private Transform commandArea;
 
     private Robo player;
     private Queue<Vector3> moveQueue = new();
@@ -19,30 +23,37 @@ public class Controls : MonoBehaviour
     void Start()
     {
         player = FindObjectOfType<Robo>();
-        backLeftButton.onClick.AddListener(() => Trigger(new Vector3(0, 0, -1)));
-        backRightButton.onClick.AddListener(() => Trigger(new Vector3(-1, 0, 0)));
-        frontLeftButton.onClick.AddListener(() => Trigger(new Vector3(1, 0, 0)));
-        frontRightButton.onClick.AddListener(() => Trigger(new Vector3(0, 0, 1)));
-        upButton.onClick.AddListener(() => Trigger(new Vector3(0, 1, 0)));
-        downButton.onClick.AddListener(() => Trigger(new Vector3(0, -1, 0)));
-        resetButton.onClick.AddListener(() => player.ResetOrientation());
-        // backLeftButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(0, 0, -1)));
-        // backRightButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(-1, 0, 0)));
-        // frontLeftButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(1, 0, 0)));
-        // frontRightButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(0, 0, 1)));
-        // upButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(0, 1, 0)));
-        // downButton.onClick.AddListener(() => moveQueue.Enqueue(new Vector3(0, -1, 0)));
-        // resetButton.onClick.AddListener(Trigger);
+        backLeftButton.onClick.AddListener(() => Enqueue(new Vector3(0, 0, -1), backLeftButton));
+        backRightButton.onClick.AddListener(() => Enqueue(new Vector3(-1, 0, 0), backRightButton));
+        frontLeftButton.onClick.AddListener(() => Enqueue(new Vector3(1, 0, 0), frontLeftButton));
+        frontRightButton.onClick.AddListener(() => Enqueue(new Vector3(0, 0, 1), frontRightButton));
+        upButton.onClick.AddListener(() => Enqueue(new Vector3(0, 1, 0), upButton));
+        downButton.onClick.AddListener(() => Enqueue(new Vector3(0, -1, 0), downButton));
+        goButton.onClick.AddListener(() => StartCoroutine(Trigger()));
+        resetButton.onClick.AddListener(Reset);
     }
 
-    private void Trigger(Vector3 vector)
+    private void Enqueue(Vector3 vector, Button button)
     {
-        player.TryMove(vector);
+        moveQueue.Enqueue(vector);
+        Instantiate(button.GetComponentsInChildren<Image>()[1], commandArea);
     }
 
-    private void Trigger()
+    private void Reset()
     {
-        player.TryMove(moveQueue);
         moveQueue.Clear();
+        foreach (Transform child in commandArea)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    private IEnumerator Trigger()
+    {
+        var copy = new Queue<Vector3>(moveQueue);
+        Reset();
+        yield return new WaitForSeconds(GameLoop.Instance.Latency);
+        player.AddMoves(copy);
+        
     }
 }

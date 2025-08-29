@@ -6,19 +6,19 @@ using UnityEngine.InputSystem;
 
 public class Robo : MonoBehaviour
 {
+    [SerializeField] private float speed;
+
     private InputAction moveAction;
     private InputAction resetAction;
     private bool moving;
     private Rigidbody body;
+    private Queue<Vector3> moveQueue = new();
 
-    [SerializeField] private float speed;
-
-    // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
         body = GetComponent<Rigidbody>();
-        moveAction = GetComponent<PlayerInput>().actions.FindAction("Move");
-        resetAction = GetComponent<PlayerInput>().actions.FindAction("Fire");
+        //moveAction = GetComponent<PlayerInput>().actions.FindAction("Move");
+       // resetAction = GetComponent<PlayerInput>().actions.FindAction("Fire");
     }
 
     public void ResetOrientation()
@@ -28,17 +28,20 @@ public class Robo : MonoBehaviour
         body.angularVelocity = Vector3.zero;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        if (resetAction.triggered)
+        // if (resetAction.triggered)
+        // {
+        //     ResetOrientation();
+        // }
+
+        //Vector2 moveValue = moveAction.ReadValue<Vector2>();
+        //TryMove(moveValue);
+
+        if (!moving && moveQueue.Count > 0)
         {
-            ResetOrientation();    
+            TryMove(moveQueue.Dequeue());
         }
-
-        Vector2 moveValue = moveAction.ReadValue<Vector2>();
-
-        TryMove(moveValue);
     }
 
     public void TryMove(Vector3 moveValue)
@@ -55,37 +58,16 @@ public class Robo : MonoBehaviour
         if (!moving && moveValue != new Vector3(0, 0, 0)) StartCoroutine(Move(moveValue));
     }
 
-    public void TryMove(Queue<Vector3> moveValues)
+    public void AddMoves(Queue<Vector3> moveValues)
     {
         while (moveValues.Count > 0)
         {
-            if (!moving)
-            {
-                var moveValue = moveValues.Dequeue();
-                if (moveValue.x >= 0.5) moveValue.x = 1;
-                else if (moveValue.x <= -0.5) moveValue.x = -1;
-                else moveValue.x = 0;
-                if (moveValue.y >= 0.5) moveValue.y = 1;
-                else if (moveValue.y <= -0.5) moveValue.y = -1;
-                else moveValue.y = 0;
-                if (moveValue.z >= 0.5) moveValue.z = 1;
-                else if (moveValue.z <= -0.5) moveValue.z = -1;
-                else moveValue.z = 0;
-                if (!moving && moveValue != new Vector3(0, 0, 0)) StartCoroutine(Move(moveValue));
-            }
-
+            moveQueue.Enqueue(moveValues.Dequeue());
         }
-
     }
     
     private IEnumerator Move(Vector3 direction)
     {
-        //prevPos = transform.localPosition;
-        //if (direction.x > 0) sprite.flipX = true;
-        //else if (direction.x < 0) sprite.flipX = false;
-
-        //animator.Play("walk");
-
         speed *= direction.normalized.magnitude / direction.magnitude;
         moving = true;
         var dist = 0f;
@@ -99,7 +81,5 @@ public class Robo : MonoBehaviour
         }
         ResetOrientation();
         moving = false;
-        //animator.Play("idle");
-
     }
 }

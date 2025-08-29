@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class Tomato : MonoBehaviour
 {
+    private const string PLAYER_TAG = "Player";
+
     [SerializeField] private Rigidbody body;
-    // Start is called before the first frame update
+
     void Start()
     {
         transform.position = new Vector3(Random.Range(-4f, 4f), Random.Range(0f,7f), Random.Range(-4f, 4f));
@@ -14,7 +16,7 @@ public class Tomato : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag(PLAYER_TAG))
         {
             Destroy(this.gameObject);
             GameLoop.Instance.AddScore();
@@ -23,13 +25,7 @@ public class Tomato : MonoBehaviour
 
         else
         {
-            body.AddForce(body.velocity.normalized * -2, ForceMode.Impulse);
+            body.AddForce(body.velocity.normalized * -2f, ForceMode.Impulse);
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 }
