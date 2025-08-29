@@ -81,6 +81,7 @@ public class Robo : MonoBehaviour
             yield return new WaitForSeconds(dt);
         }
         ResetOrientation();
+        GameLoop.Instance.AddMoves();
         moving = false;
     }
 
