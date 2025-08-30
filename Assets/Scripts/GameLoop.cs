@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 public class GameLoop : MonoBehaviour
 {
     private const string SCORE = "SCORE: {0}";
+    private const string HIGH_SCORE = "HIGH SCORE: {0}";
     private const string TIME = "TIME: {0} s";
     private const string LATENCY = "LATENCY: {0} s";
     private const string FUEL = "FUEL: {0} %";
@@ -89,9 +90,13 @@ public class GameLoop : MonoBehaviour
 
     void Update()
     {
-        timer += Time.deltaTime;
-        latency += Time.deltaTime * latencyFactor;
-        fuel -= Time.deltaTime * idleFuelCost;
+        if (gameActive)
+        {
+            timer += Time.deltaTime;
+            latency += Time.deltaTime * latencyFactor;
+            fuel -= Time.deltaTime * idleFuelCost;
+        }
+
         scoreText.text = string.Format(SCORE, score);
         timerText.text = string.Format(TIME, (int)timer);
         latencyText.text = string.Format(LATENCY, latency.ToString("#0.00"));
@@ -128,7 +133,7 @@ public class GameLoop : MonoBehaviour
             PlayerPrefs.SetInt(HIGH_SCORE_PREF, score);
             highScoreObject.SetActive(true);
         } 
-        highScoreText.text = string.Format(SCORE, highScore);
+        highScoreText.text = string.Format(HIGH_SCORE, highScore);
     }
 
     private void HandlePlayClick()
