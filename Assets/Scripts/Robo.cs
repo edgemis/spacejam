@@ -68,6 +68,6 @@ public class Robo : MonoBehaviour
 
     public void PlayMeowSFX()
     {
-        if (GameLoop.Instance.SoundOn) meowSource.Play();
+        if (GameLoop.Instance.SoundOn && GameLoop.Instance.GameActive) meowSource.Play();
     }
 }

@@ -106,6 +106,8 @@ public class GameLoop : MonoBehaviour
 
     void Update()
     {
+        if (fuel <= 0) GameOver();
+
         if (gameActive)
         {
             timer += Time.deltaTime;
