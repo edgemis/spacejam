@@ -6,6 +6,9 @@ public class Robo : MonoBehaviour
 {
     [SerializeField] private float speed;
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource meowSource;
+    [SerializeField] private AudioClip meowClip;
+    [SerializeField] private AudioClip moveClip;
 
     private bool moving;
     private Rigidbody body;
@@ -27,7 +30,16 @@ public class Robo : MonoBehaviour
     {
         if (!moving && moveQueue.Count > 0 && GameLoop.Instance.GameActive)
         {
-           StartCoroutine(Move(moveQueue.Dequeue()));
+            StartCoroutine(Move(moveQueue.Dequeue()));
+        }
+
+        if (moving && audioSource.isPlaying == false)
+        {
+            audioSource.Play();
+        }
+        else if (!moving)
+        {
+            audioSource.Stop();
         }
     }
 
@@ -57,8 +69,8 @@ public class Robo : MonoBehaviour
         moving = false;
     }
 
-    public void PlaySFX()
+    public void PlayMeowSFX()
     {
-        audioSource.Play(); 
-     }
+        meowSource.Play();
+    }
 }

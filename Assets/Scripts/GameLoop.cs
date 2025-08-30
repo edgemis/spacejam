@@ -109,13 +109,11 @@ public class GameLoop : MonoBehaviour
         score++;
         Instantiate(tomatoPrefab, this.transform);
         Instantiate(tomatoPrefab, this.transform);
-        //latency += 0.1f;
     }
 
     public void AddMoves()
     {
         moves++;
-        //latency += 0.01f;
         fuel -= fuelCost;
         if (fuel <= 0) GameOver();
     }
