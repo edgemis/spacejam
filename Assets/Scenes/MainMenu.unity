@@ -2007,7 +2007,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NYAA AUTOMATOS
+  m_text: <size=44><i>NYAA</i></size> AU<color=#ED816E>TOMATOS</color>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9bd659f029665b84ba34c96b1a25755e, type: 2}
   m_sharedMaterial: {fileID: -2804471170698735017, guid: 9bd659f029665b84ba34c96b1a25755e, type: 2}
