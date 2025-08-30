@@ -9,15 +9,11 @@ public class Robo : MonoBehaviour
     [SerializeField] private AudioSource meowSource;
     [SerializeField] private AudioClip meowClip;
     [SerializeField] private AudioClip moveClip;
+    [SerializeField] private Rigidbody body;
+
 
     private bool moving;
-    private Rigidbody body;
     private Queue<Vector3> moveQueue = new();
-
-    private void Start()
-    {
-        body = GetComponent<Rigidbody>();
-    }
 
     public void ResetOrientation()
     {
