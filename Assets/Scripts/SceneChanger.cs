@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class SceneChanger : MonoBehaviour
 {
     private const string FADE_IN_ANIM = "fade_in";
@@ -19,8 +18,8 @@ public class SceneChanger : MonoBehaviour
         else
         {
             Instance = this;
+            DontDestroyOnLoad(this.gameObject);
         }
-        DontDestroyOnLoad(this.gameObject);
     }
 
     public void ScreenFade(bool fadeIn = true)
