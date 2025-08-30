@@ -7,7 +7,7 @@ public class Tomato : MonoBehaviour
     private const string PLAYER_TAG = "Player";
 
     [SerializeField] private Rigidbody body;
-    [SerializeField] private ParticleSystem particles;
+    [SerializeField] private AudioSource audioSource;
 
     void Start()
     {
@@ -19,11 +19,7 @@ public class Tomato : MonoBehaviour
     {
         if (collision.gameObject.CompareTag(PLAYER_TAG))
         {
-            //particles.Play();
             Destroy(this.gameObject);
-            // body.isKinematic = false;
-            // GetComponent<Collider>().enabled = false;
-            // StartCoroutine(DestroySelf());
             GameLoop.Instance.AddScore();
             var robo = collision.gameObject.GetComponentInParent<Robo>();
             robo.ResetOrientation();
@@ -33,12 +29,7 @@ public class Tomato : MonoBehaviour
         else
         {
             body.AddForce(body.velocity.normalized * -2f, ForceMode.Impulse);
+            audioSource.Play();
         }
     }
-
-    // private IEnumerator DestroySelf()
-    // {
-    //     yield return new WaitForSeconds(1);
-    //     Destroy(this.gameObject);
-    // }
 }
