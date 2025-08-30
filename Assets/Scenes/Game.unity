@@ -4891,6 +4891,7 @@ MonoBehaviour:
   fuelBar: {fileID: 1944314687}
   tomatoPrefab: {fileID: 3456928264434202676, guid: 7813c683f5ffa7341ad6878fc89a10ad, type: 3}
   quitButton: {fileID: 1199605656}
+  bgm: {fileID: 1383132907}
   gameOverObject: {fileID: 796381099}
   highScoreObject: {fileID: 46144026}
   highScoreText: {fileID: 2086164863}

@@ -31,7 +31,7 @@ public class Robo : MonoBehaviour
 
         if (moving && audioSource.isPlaying == false)
         {
-            audioSource.Play();
+            if (GameLoop.Instance.SoundOn) audioSource.Play();
         }
         else if (!moving)
         {
@@ -68,6 +68,6 @@ public class Robo : MonoBehaviour
 
     public void PlayMeowSFX()
     {
-        meowSource.Play();
+        if (GameLoop.Instance.SoundOn) meowSource.Play();
     }
 }

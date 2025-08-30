@@ -36,7 +36,7 @@ public class Controls : MonoBehaviour
 
     private void Enqueue(Vector3 vector, Button button)
     {
-        button.GetComponent<AudioSource>().Play();
+        if (GameLoop.Instance.SoundOn) button.GetComponent<AudioSource>().Play();
         moveQueue.Enqueue(vector);
         var arrow = Instantiate(button.GetComponentsInChildren<Image>()[1], commandArea);
         arrow.color = commandColor;
@@ -44,7 +44,7 @@ public class Controls : MonoBehaviour
 
     private void ResetQueue(bool sound = false)
     {
-        if (sound) resetButton.GetComponent<AudioSource>().Play();
+        if (sound && GameLoop.Instance.SoundOn) resetButton.GetComponent<AudioSource>().Play();
         moveQueue.Clear();
         foreach (Transform child in commandArea)
         {
@@ -54,7 +54,7 @@ public class Controls : MonoBehaviour
 
     private IEnumerator Trigger()
     {
-        goButton.GetComponent<AudioSource>().Play();
+        if (GameLoop.Instance.SoundOn) goButton.GetComponent<AudioSource>().Play();
         var copy = new Queue<Vector3>(moveQueue);
         ResetQueue();
         yield return new WaitForSeconds(GameLoop.Instance.Latency);

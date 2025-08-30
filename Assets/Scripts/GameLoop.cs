@@ -16,6 +16,8 @@ public class GameLoop : MonoBehaviour
     private const string GAME_SCENE = "Game";
     private const string MENU_SCENE = "MainMenu";
     private const string HIGH_SCORE_PREF = "high_score";
+    private const string MUSIC_ON_PREF = "music_on";
+    private const string SOUND_ON_PREF = "sound_on";
 
     [Header("Settings")]
     [SerializeField] private float latencyFactor;
@@ -30,8 +32,9 @@ public class GameLoop : MonoBehaviour
     [SerializeField] private FillBar fuelBar;
     [SerializeField] private Tomato tomatoPrefab;
     [SerializeField] private Button quitButton;
+    [SerializeField] private AudioSource bgm;
 
-    [Header("Objects")]
+    [Header("Game Over")]
     [SerializeField] private GameObject gameOverObject;
     [SerializeField] private GameObject highScoreObject;
     [SerializeField] private TextMeshProUGUI highScoreText;
@@ -52,6 +55,10 @@ public class GameLoop : MonoBehaviour
     public float Fuel { get { return fuel; } }
     private bool gameActive;
     public bool GameActive { get { return gameActive; } }
+
+    private bool musicOn;
+    private bool soundOn;
+    public bool SoundOn{get{ return soundOn; }}
 
     public static GameLoop Instance;
 
@@ -76,6 +83,15 @@ public class GameLoop : MonoBehaviour
 
     void Start()
     {
+        var soundOnStr = PlayerPrefs.GetString(SOUND_ON_PREF);
+        soundOn = soundOnStr != "false" ? true : false;
+        var musicOnStr = PlayerPrefs.GetString(MUSIC_ON_PREF);
+        musicOn = musicOnStr != "false" ? true : false;
+        if (!musicOn)
+        {
+            bgm.Stop();
+        }
+
         gameActive = true;
         gameOverObject.SetActive(false);
         score = 0;
@@ -136,19 +152,19 @@ public class GameLoop : MonoBehaviour
 
     private void HandlePlayClick()
     {
-        playButton.GetComponent<AudioSource>().Play();
+        if (soundOn) playButton.GetComponent<AudioSource>().Play();
         StartCoroutine(ChangeScene(GAME_SCENE));
     }
 
     private void HandleMenuClick()
     {
-        menuButton.GetComponent<AudioSource>().Play();
+        if (soundOn) menuButton.GetComponent<AudioSource>().Play();
         StartCoroutine(ChangeScene(MENU_SCENE));
     }
 
     private void HandleQuitClick()
     {
-        quitButton.GetComponent<AudioSource>().Play();
+        if (soundOn) quitButton.GetComponent<AudioSource>().Play();
         GameOver(true);
     }
     
