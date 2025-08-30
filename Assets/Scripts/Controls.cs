@@ -16,6 +16,7 @@ public class Controls : MonoBehaviour
 
 
     [SerializeField] private Transform commandArea;
+    [SerializeField] private Color commandColor;
 
     private Robo player;
     private Queue<Vector3> moveQueue = new();
@@ -37,7 +38,8 @@ public class Controls : MonoBehaviour
     {
         button.GetComponent<AudioSource>().Play();
         moveQueue.Enqueue(vector);
-        Instantiate(button.GetComponentsInChildren<Image>()[1], commandArea);
+        var arrow = Instantiate(button.GetComponentsInChildren<Image>()[1], commandArea);
+        arrow.color = commandColor;
     }
 
     private void ResetQueue(bool sound = false)

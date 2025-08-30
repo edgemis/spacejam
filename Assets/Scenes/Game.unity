@@ -2978,6 +2978,7 @@ MonoBehaviour:
   goButton: {fileID: 810705181}
   resetButton: {fileID: 1614334597}
   commandArea: {fileID: 1932213906}
+  commandColor: {r: 0.6839622, g: 0.70484513, b: 1, a: 0.7294118}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -3702,7 +3703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0.30440474, a: 1}
+  m_Color: {r: 0, g: 0.7924528, b: 0.5762188, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5003,7 +5004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6462264, g: 0.66653615, b: 1, a: 0.08627451}
+  m_Color: {r: 0.010012461, g: 0.01682093, b: 0.084905684, a: 0.48235294}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5065,7 +5066,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -40, y: 4}
+  m_AnchoredPosition: {x: -71.1, y: 4}
   m_SizeDelta: {x: 100, y: 24}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1944314687

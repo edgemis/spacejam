@@ -51,7 +51,7 @@ public class GameLoop : MonoBehaviour
     private float fuel;
     public float Fuel { get { return fuel; } }
     private bool gameActive;
-    public bool GameActive{get{ return gameActive; }}
+    public bool GameActive { get { return gameActive; } }
 
     public static GameLoop Instance;
 
@@ -71,7 +71,7 @@ public class GameLoop : MonoBehaviour
 
         playButton.onClick.AddListener(HandlePlayClick);
         menuButton.onClick.AddListener(HandleMenuClick);
-        quitButton.onClick.AddListener(() => GameOver(true));
+        quitButton.onClick.AddListener(HandleQuitClick);
     }
 
     void Start()
@@ -132,17 +132,33 @@ public class GameLoop : MonoBehaviour
             highScore = score;
             PlayerPrefs.SetInt(HIGH_SCORE_PREF, score);
             highScoreObject.SetActive(true);
-        } 
+        }
         highScoreText.text = string.Format(HIGH_SCORE, highScore);
     }
 
     private void HandlePlayClick()
     {
-        SceneManager.LoadScene(GAME_SCENE);
+        playButton.GetComponent<AudioSource>().Play();
+        StartCoroutine(ChangeScene(GAME_SCENE));
     }
 
     private void HandleMenuClick()
     {
-        SceneManager.LoadScene(MENU_SCENE);
+        menuButton.GetComponent<AudioSource>().Play();
+        StartCoroutine(ChangeScene(MENU_SCENE));
+    }
+
+    private void HandleQuitClick()
+    {
+        quitButton.GetComponent<AudioSource>().Play();
+        GameOver(true);
+    }
+    
+    private IEnumerator ChangeScene(string scene)
+    {
+        SceneChanger.Instance.ScreenFade(true);
+        yield return new WaitForSeconds(0.1f);
+        SceneManager.LoadScene(scene);
+        SceneChanger.Instance.ScreenFade(false);
     }
 }

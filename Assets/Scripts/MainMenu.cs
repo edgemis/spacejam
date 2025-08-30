@@ -14,15 +14,15 @@ public class MainMenu : MonoBehaviour
     private const string GAME_SCENE = "Game";
     private const string SCORE_TEXT = "HIGH SCORE: {0}";
 
-    [SerializeField] private TextMeshProUGUI scoreText; 
+    [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private Button playButton;
     //[SerializeField] private Button infoButton;
     //[SerializeField] private Button infoObject;
 
     private int highScore;
 
-    private void Awake() 
-    { 
+    private void Awake()
+    {
         highScore = PlayerPrefs.GetInt(HIGH_SCORE_PREF);
         scoreText.text = string.Format(SCORE_TEXT, highScore);
         playButton.onClick.AddListener(HandlePlayClicked);
@@ -31,15 +31,16 @@ public class MainMenu : MonoBehaviour
         // infoObject.onClick.AddListener(CloseInfo);
     }
 
-    private void OnDestroy() 
-    { 
+    private void OnDestroy()
+    {
         playButton.onClick.RemoveListener(HandlePlayClicked);
         //infoButton.onClick.RemoveListener(HandleInfoClicked);
     }
 
     private void HandlePlayClicked()
     {
-        SceneManager.LoadScene(GAME_SCENE);
+        playButton.GetComponent<AudioSource>().Play();
+        StartCoroutine(ChangeScene(GAME_SCENE));
     }
 
     // private void HandleInfoClicked()
@@ -51,4 +52,12 @@ public class MainMenu : MonoBehaviour
     // {
     //     infoObject.gameObject.SetActive(false);
     // }
+    
+    private IEnumerator ChangeScene(string scene)
+    {
+        SceneChanger.Instance.ScreenFade(true);
+        yield return new WaitForSeconds(0.1f);
+        SceneManager.LoadScene(scene);
+        SceneChanger.Instance.ScreenFade(false);
+    }
 }
