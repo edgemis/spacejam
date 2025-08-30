@@ -53,6 +53,7 @@ public class Robo : MonoBehaviour
 
     private IEnumerator Move(Vector3 direction)
     {
+        ResetOrientation();
         speed *= direction.normalized.magnitude / direction.magnitude;
         moving = true;
         var dist = 0f;
