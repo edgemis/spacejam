@@ -39,7 +39,7 @@ public class Robo : MonoBehaviour
         //Vector2 moveValue = moveAction.ReadValue<Vector2>();
         //TryMove(moveValue);
 
-        if (!moving && moveQueue.Count > 0)
+        if (!moving && moveQueue.Count > 0 && GameLoop.Instance.GameActive)
         {
             TryMove(moveQueue.Dequeue());
         }

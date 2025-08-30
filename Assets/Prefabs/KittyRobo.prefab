@@ -249,7 +249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3aa420b8258b7c46bbf0771122bc412, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
+  speed: 2.5
   audioSource: {fileID: 2387305298714118595}
 --- !u!114 &5650326176083282100
 MonoBehaviour:
