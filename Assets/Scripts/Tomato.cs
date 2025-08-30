@@ -22,14 +22,14 @@ public class Tomato : MonoBehaviour
             Destroy(this.gameObject);
             GameLoop.Instance.AddScore();
             var robo = collision.gameObject.GetComponentInParent<Robo>();
-            robo.ResetOrientation();
+            robo.ResetVelocity();
             robo.PlayMeowSFX();
         }
 
         else
         {
             body.AddForce(body.velocity.normalized * -2f, ForceMode.Impulse);
-            audioSource.Play();
+            //audioSource.Play();
         }
     }
 }

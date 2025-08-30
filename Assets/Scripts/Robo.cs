@@ -15,9 +15,8 @@ public class Robo : MonoBehaviour
     private bool moving;
     private Queue<Vector3> moveQueue = new();
 
-    public void ResetOrientation()
+    public void ResetVelocity()
     {
-        transform.eulerAngles = new Vector3(0, 0, 0);
         body.velocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
     }
@@ -49,7 +48,7 @@ public class Robo : MonoBehaviour
 
     private IEnumerator Move(Vector3 direction)
     {
-        ResetOrientation();
+        ResetVelocity();
         speed *= direction.normalized.magnitude / direction.magnitude;
         moving = true;
         var dist = 0f;
@@ -58,10 +57,11 @@ public class Robo : MonoBehaviour
         {
             var dt = Time.deltaTime;
             transform.Translate(direction * dt * speed);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, new Quaternion(0,0,0,1), 1);
             dist += magn * dt * speed;
             yield return new WaitForSeconds(dt);
         }
-        ResetOrientation();
+        ResetVelocity();
         GameLoop.Instance.AddMoves();
         moving = false;
     }
