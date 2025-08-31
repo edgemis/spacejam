@@ -24,6 +24,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Button bgmButton;
     [SerializeField] private Button sfxButton;
+    [SerializeField] private Button quitButton;
     [SerializeField] private AudioSource bgm;
     //[SerializeField] private Button infoButton;
     //[SerializeField] private Button infoObject;
@@ -63,6 +64,11 @@ public class MainMenu : MonoBehaviour
         playButton.onClick.AddListener(HandlePlayClicked);
         bgmButton.onClick.AddListener(HandleBgmClicked);
         sfxButton.onClick.AddListener(HandleSfxClicked);
+#if UNITY_WEBGL
+        quitButton.gameObject.SetActive(false);
+#else
+        quitButton.onClick.AddListener(() => Application.Quit());
+#endif
         // infoButton.onClick.AddListener(HandleInfoClicked);
         // infoObject.gameObject.SetActive(false);
         // infoObject.onClick.AddListener(CloseInfo);
