@@ -12,7 +12,6 @@ public class GameLoop : MonoBehaviour
     private const string TIME = "TIME: {0} s";
     private const string LATENCY = "LATENCY: {0} s";
     private const string FUEL = "FUEL: {0} %";
-    private const float MAX_FUEL = 100f;
     private const string GAME_SCENE = "Game";
     private const string MENU_SCENE = "MainMenu";
     private const string HIGH_SCORE_PREF = "high_score";
@@ -20,6 +19,7 @@ public class GameLoop : MonoBehaviour
     private const string SOUND_ON_PREF = "sound_on";
 
     [Header("Settings")]
+    [SerializeField] private float maxFuel;
     [SerializeField] private float latencyFactor;
     [SerializeField] private float fuelCost;
     [SerializeField] private float idleFuelCost;
@@ -98,7 +98,7 @@ public class GameLoop : MonoBehaviour
         timer = 0;
         latency = 0;
         moves = 0;
-        fuel = MAX_FUEL;
+        fuel = maxFuel;
         Instantiate(tomatoPrefab, this.transform);
         Instantiate(tomatoPrefab, this.transform);
         Instantiate(tomatoPrefab, this.transform);
@@ -118,7 +118,7 @@ public class GameLoop : MonoBehaviour
         scoreText.text = string.Format(SCORE, score);
         timerText.text = string.Format(TIME, (int)timer);
         latencyText.text = string.Format(LATENCY, latency.ToString("#0.00"));
-        fuelBar.SetFill(fuel, MAX_FUEL);
+        fuelBar.SetFill(fuel, maxFuel);
     }
 
     public void AddScore()

@@ -4881,6 +4881,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40239e02f16805549af2d626530fd43b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxFuel: 80
   latencyFactor: 0.01
   fuelCost: 0.5
   idleFuelCost: 0.1
