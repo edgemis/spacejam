@@ -58,7 +58,6 @@ public class Controls : MonoBehaviour
         var copy = new Queue<Vector3>(moveQueue);
         ResetQueue();
         yield return new WaitForSeconds(GameLoop.Instance.Latency);
-        player.AddMoves(copy);
-        
+        player.AddMoves(copy);    
     }
 }

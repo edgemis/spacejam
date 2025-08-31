@@ -11,7 +11,6 @@ public class Robo : MonoBehaviour
     [SerializeField] private AudioClip moveClip;
     [SerializeField] private Rigidbody body;
 
-
     private bool moving;
     private Queue<Vector3> moveQueue = new();
 

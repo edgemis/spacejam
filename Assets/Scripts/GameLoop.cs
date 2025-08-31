@@ -7,11 +7,11 @@ using UnityEngine.SceneManagement;
 
 public class GameLoop : MonoBehaviour
 {
-    private const string SCORE = "SCORE: {0}";
-    private const string HIGH_SCORE = "HIGH SCORE: {0}";
-    private const string TIME = "TIME: {0} s";
-    private const string LATENCY = "LATENCY: {0} s";
-    private const string FUEL = "FUEL: {0} %";
+    private const string SCORE_TEXT = "SCORE: {0}";
+    private const string HIGH_SCORE_TEXT = "HIGH SCORE: {0}";
+    private const string TIME_TEXT = "TIME: {0} s";
+    private const string LATENCY_TEXT = "LATENCY: {0} s";
+    private const string FUEL_TEXT = "FUEL: {0} %";
     private const string GAME_SCENE = "Game";
     private const string MENU_SCENE = "MainMenu";
     private const string HIGH_SCORE_PREF = "high_score";
@@ -44,24 +44,22 @@ public class GameLoop : MonoBehaviour
 
     private int highScore;
     private int score;
-    public int Score { get { return score; } }
     private float timer;
-    public float Timer { get { return timer; } }
     private float latency;
-    public float Latency { get { return latency; } }
     private int moves;
-    public int Moves { get { return moves; } }
     private float fuel;
-    public float Fuel { get { return fuel; } }
     private bool gameActive;
-    public bool GameActive { get { return gameActive; } }
-
     private bool musicOn;
     private bool soundOn;
+
+    public int Score { get { return score; } }
+    public float Timer { get { return timer; } } 
+    public float Latency { get { return latency; } } 
+    public int Moves { get { return moves; } } 
+    public float Fuel { get { return fuel; } } 
+    public bool GameActive { get { return gameActive; } } 
     public bool SoundOn{get{ return soundOn; }}
-
     public static GameLoop Instance;
-
 
     private void Awake()
     {
@@ -115,9 +113,9 @@ public class GameLoop : MonoBehaviour
             fuel -= Time.deltaTime * idleFuelCost;
         }
 
-        scoreText.text = string.Format(SCORE, score);
-        timerText.text = string.Format(TIME, (int)timer);
-        latencyText.text = string.Format(LATENCY, latency.ToString("#0.00"));
+        scoreText.text = string.Format(SCORE_TEXT, score);
+        timerText.text = string.Format(TIME_TEXT, (int)timer);
+        latencyText.text = string.Format(LATENCY_TEXT, latency.ToString("#0.00"));
         fuelBar.SetFill(fuel, maxFuel);
     }
 
@@ -149,7 +147,7 @@ public class GameLoop : MonoBehaviour
             PlayerPrefs.SetInt(HIGH_SCORE_PREF, score);
             highScoreObject.SetActive(true);
         }
-        highScoreText.text = string.Format(HIGH_SCORE, highScore);
+        highScoreText.text = string.Format(HIGH_SCORE_TEXT, highScore);
     }
 
     private void HandlePlayClick()

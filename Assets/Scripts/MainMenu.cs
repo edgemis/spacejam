@@ -1,10 +1,6 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Data.Common;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
@@ -26,8 +22,6 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button sfxButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private AudioSource bgm;
-    //[SerializeField] private Button infoButton;
-    //[SerializeField] private Button infoObject;
 
     private int highScore;
     private bool soundOn;
@@ -40,7 +34,6 @@ public class MainMenu : MonoBehaviour
         soundOn = soundOnStr != "false" ? true : false;
         if (!soundOn)
         {
-            //bgm.Stop();
             sfxButton.GetComponentInChildren<TextMeshProUGUI>().text = SFX_TEXT + OFF_TEXT;
         }
         else
@@ -64,20 +57,17 @@ public class MainMenu : MonoBehaviour
         playButton.onClick.AddListener(HandlePlayClicked);
         bgmButton.onClick.AddListener(HandleBgmClicked);
         sfxButton.onClick.AddListener(HandleSfxClicked);
+
 #if UNITY_WEBGL
         quitButton.gameObject.SetActive(false);
 #else
         quitButton.onClick.AddListener(() => Application.Quit());
 #endif
-        // infoButton.onClick.AddListener(HandleInfoClicked);
-        // infoObject.gameObject.SetActive(false);
-        // infoObject.onClick.AddListener(CloseInfo);
     }
 
     private void OnDestroy()
     {
         playButton.onClick.RemoveListener(HandlePlayClicked);
-        //infoButton.onClick.RemoveListener(HandleInfoClicked);
     }
 
     private void HandlePlayClicked()
@@ -111,26 +101,14 @@ public class MainMenu : MonoBehaviour
         {
             sfxButton.GetComponent<AudioSource>().Play();
             PlayerPrefs.SetString(SOUND_ON_PREF, "true");
-            //bgm.Play();
             sfxButton.GetComponentInChildren<TextMeshProUGUI>().text = SFX_TEXT + ON_TEXT;
         }
         else
         {
             PlayerPrefs.SetString(SOUND_ON_PREF, "false");
-            //bgm.Stop();
             sfxButton.GetComponentInChildren<TextMeshProUGUI>().text = SFX_TEXT + OFF_TEXT;
         }    
     }
-
-    // private void HandleInfoClicked()
-    // {
-    //     infoObject.gameObject.SetActive(true);
-    // }
-
-    // private void CloseInfo()
-    // {
-    //     infoObject.gameObject.SetActive(false);
-    // }
 
     private IEnumerator ChangeScene(string scene)
     {
